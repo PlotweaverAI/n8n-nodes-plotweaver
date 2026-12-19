@@ -10,6 +10,8 @@ An [n8n](https://n8n.io) community node for [PlotWeaver](https://www.plotweaver.
 
 Generate natural speech, transcribe recordings and videos, clone voices and translate in Yorùbá, Hausa, Igbo, Nigerian Pidgin, Nigerian English and many more African languages, inside your n8n workflows. No code needed.
 
+Full guide and reference: **[www.plotweaver.app/docs/sdks/n8n](https://www.plotweaver.app/docs/sdks/n8n)**
+
 ## Install
 
 In n8n, open **Settings > Community nodes**, choose **Install**, and enter:
