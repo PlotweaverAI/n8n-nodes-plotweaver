@@ -65,6 +65,8 @@ jobs:
   publish:
     name: Publish to npm
     runs-on: ubuntu-latest
+    # Must match the environment set on the npm trusted publisher
+    environment: npm
 
     permissions:
       # Required to mint an OIDC token for npm provenance attestation.
