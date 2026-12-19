@@ -1,0 +1,58 @@
+{
+	"name": "Article to Yorùbá audio",
+	"nodes": [
+		{
+			"parameters": {},
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "document",
+				"operation": "extractText",
+				"url": "https://example.com/news/story"
+			},
+			"name": "Get the article text",
+			"type": "n8n-nodes-plotweaver.plotWeaver",
+			"typeVersion": 1,
+			"position": [220, 0],
+			"credentials": { "plotWeaverApi": { "id": "", "name": "PlotWeaver account" } }
+		},
+		{
+			"parameters": {
+				"resource": "translation",
+				"operation": "translate",
+				"text": "={{ $json.text.slice(0, 2000) }}",
+				"sourceLanguage": "en",
+				"targetLanguage": "yo"
+			},
+			"name": "Translate to Yorùbá",
+			"type": "n8n-nodes-plotweaver.plotWeaver",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"credentials": { "plotWeaverApi": { "id": "", "name": "PlotWeaver account" } }
+		},
+		{
+			"parameters": {
+				"resource": "speech",
+				"operation": "generate",
+				"text": "={{ $json.translated_text }}",
+				"language": "yo",
+				"binaryPropertyName": "data",
+				"options": { "fileName": "article-yo.wav" }
+			},
+			"name": "Read it aloud",
+			"type": "n8n-nodes-plotweaver.plotWeaver",
+			"typeVersion": 1,
+			"position": [660, 0],
+			"credentials": { "plotWeaverApi": { "id": "", "name": "PlotWeaver account" } }
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": { "main": [[{ "node": "Get the article text", "type": "main", "index": 0 }]] },
+		"Get the article text": { "main": [[{ "node": "Translate to Yorùbá", "type": "main", "index": 0 }]] },
+		"Translate to Yorùbá": { "main": [[{ "node": "Read it aloud", "type": "main", "index": 0 }]] }
+	}
+}
