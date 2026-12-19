@@ -9,7 +9,7 @@ import type {
 import { NodeApiError } from 'n8n-workflow';
 
 export const BASE_URL = 'https://api.plotweaver.app/v1';
-const CLIENT = 'n8n-nodes-plotweaver/0.1.0';
+const CLIENT = 'n8n-nodes-plotweaver/0.1.1';
 
 export interface FilePart {
 	data: Buffer;

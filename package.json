@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-plotweaver",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for PlotWeaver: text to speech, speech to text, voice cloning and translation in Yorùbá, Hausa, Igbo, Nigerian Pidgin and more African languages",
 	"license": "MIT",
 	"homepage": "https://www.plotweaver.app",
